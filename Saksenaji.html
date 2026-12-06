@@ -1,0 +1,5136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <!-- Boxicons -->
+    <link
+        href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="Saksenaji.css">
+
+    <!-- PDF Reader -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+        defer>
+    </script>
+
+    <!-- DOCX Reader -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"
+        defer>
+    </script>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    <!-- PDF Download Library -->
+
+
+    
+    <!-- Existing JavaScript -->
+    <script src="Saksenaji.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo-section">
+
+            <div class="ai-logo">
+                <span>AI</span>
+
+                <b class="sparkle s1">✦</b>
+                <b class="sparkle s2">✦</b>
+            </div>
+
+            <h2>
+                Resume
+                <span>Analyzer</span>
+            </h2>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a
+                href="#analyze"
+                class="nav-item active"
+                data-page="analyze">
+
+                <i class="bx bx-home-alt-2"></i>
+
+                <span>
+                    Analyze Resume
+                </span>
+
+                <i class="bx bx-chevron-right arrow"></i>
+
+            </a>
+
+            <a
+                href="#dashboard"
+                class="nav-item"
+                data-page="dashboard">
+
+                <i class="bx bx-grid-alt"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+            <a
+                href="#history"
+                class="nav-item"
+                data-page="history">
+
+                <i class="bx bx-time-five"></i>
+
+                <span>
+                    History
+                </span>
+
+            </a>
+
+            <a
+                href="#saved"
+                class="nav-item"
+                data-page="saved">
+
+                <i class="bx bx-folder"></i>
+
+                <span>
+                    Saved Reports
+                </span>
+
+            </a>
+
+            <a
+                href="#tips"
+                class="nav-item"
+                data-page="tips">
+
+                <i class="bx bx-bulb"></i>
+
+                <span>
+                    Tips &amp; Tricks
+                </span>
+
+            </a>
+
+            <a
+                href="#profile"
+                class="nav-item"
+                data-page="profile">
+
+                <i class="bx bx-user"></i>
+
+                <span>
+                    Profile
+                </span>
+
+            </a>
+
+            <a
+                href="#settings"
+                class="nav-item"
+                data-page="settings">
+
+                <i class="bx bx-cog"></i>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+        </nav>
+
+        <div
+            class="user-profile"
+            id="profileButton">
+
+            <div class="profile-avatar">
+                👨🏻‍💻
+            </div>
+
+            <div class="user-info">
+
+                <div class="user-name">
+
+                    Shiva Gautam
+
+                    <span class="verified">
+                        ✓
+                    </span>
+
+                </div>
+
+                <div class="user-email">
+                    shivaji40581149@gmail.com
+                </div>
+
+            </div>
+
+            <i class="bx bx-chevron-down profile-arrow"></i>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div class="top-badge">
+
+                <i class="bx bxs-rocket"></i>
+
+                Smart AI-Powered Analysis
+
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                    class="header-btn ai-assistant-btn"
+                    id="assistantBtn"
+                    title="AI Resume Assistant"
+                    aria-label="AI Resume Assistant">
+
+                    <span class="ai-mini-logo">AI</span>
+                    <span class="ai-mini-spark">✦</span>
+
+                </button>
+
+                <button
+                    class="header-btn notification"
+                    id="notificationBtn"
+                    title="Notifications">
+
+                    <i class="bx bx-bell"></i>
+
+                    <span></span>
+
+                </button>
+
+                <button
+                    class="header-btn"
+                    id="themeBtn"
+                    title="Toggle theme">
+
+                    <i class="bx bx-moon"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             ANALYZE RESUME PAGE
+        ====================================================== -->
+
+        <div
+            id="analyzePage"
+            class="page active-page">
+
+            <section class="hero-section">
+
+                <h1>
+                    🚀 AI Resume
+                    <span>
+                        Analyzer
+                    </span>
+                </h1>
+
+                <p>
+                    Upload your resume and receive ATS score,
+                    skill insights,<br>
+                    missing keywords, and personalized
+                    improvement suggestions.
+                </p>
+
+            </section>
+
+
+            <!-- UPLOAD -->
+
+            <section
+                class="upload-box"
+                id="dropZone">
+
+                <div class="upload-icon">
+
+                    <i class="bx bx-file-blank"></i>
+
+                    <div class="upload-arrow">
+                        <i class="bx bx-upload"></i>
+                    </div>
+
+                </div>
+
+                <h2>
+                    Drop Your Resume here
+                </h2>
+
+                <p class="file-info">
+
+                    PDF or DOCX
+
+                    <span>
+                        •
+                    </span>
+
+                    Maximum 5MB
+
+                </p>
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    hidden>
+
+                <button
+                    type="button"
+                    class="browse-btn"
+                    id="browseBtn">
+
+                    <i class="bx bx-folder-open"></i>
+
+                    Browse File
+
+                </button>
+
+                <div
+                    class="selected-file"
+                    id="selectedFile"
+                    style="display:none;">
+
+                    <i class="bx bx-check-circle"></i>
+
+                    <span id="fileName"></span>
+
+                    <i
+                        class="bx bx-trash delete-file"
+                        id="deleteFile">
+                    </i>
+
+                </div>
+
+            </section>
+
+
+            <!-- FEATURE CARDS -->
+
+            <section class="feature-cards">
+
+                <div
+                    class="feature-card blue-card clickable-feature"
+                    data-feature="ats">
+
+                    <div class="feature-icon">
+                        <i class="bx bx-target-lock"></i>
+                    </div>
+
+                    <div class="feature-content">
+
+                        <h3>
+                            ATS Score
+                        </h3>
+
+                        <p>
+                            Get your resume scored
+                            based on ATS criteria.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="feature-card green-card clickable-feature"
+                    data-feature="skills">
+
+                    <div class="feature-icon">
+                        <i class="bx bx-bar-chart-alt-2"></i>
+                    </div>
+
+                    <div class="feature-content">
+
+                        <h3>
+                            Skill Insights
+                        </h3>
+
+                        <p>
+                            Identify your strong
+                            skills and weaknesses.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="feature-card orange-card clickable-feature"
+                    data-feature="keywords">
+
+                    <div class="feature-icon">
+                        <i class="bx bx-search-alt"></i>
+                    </div>
+
+                    <div class="feature-content">
+
+                        <h3>
+                            Missing Keywords
+                        </h3>
+
+                        <p>
+                            Find missing keywords
+                            to rank higher.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="feature-card purple-card clickable-feature"
+                    data-feature="suggestions">
+
+                    <div class="feature-icon">
+                        <i class="bx bx-rocket"></i>
+                    </div>
+
+                    <div class="feature-content">
+
+                        <h3>
+                            Smart Suggestions
+                        </h3>
+
+                        <p>
+                            Get AI-powered tips to
+                            improve your resume.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- JOB ROLE -->
+
+            <section class="job-section">
+
+                <label for="job-role">
+                    Target Job Role
+                </label>
+
+                <div class="job-select">
+
+                    <i class="bx bx-briefcase"></i>
+
+                    <select id="job-role">
+
+                        <option value="backend-developer">
+                            Backend Developer
+                        </option>
+
+                        <option value="frontend-developer">
+                            Frontend Developer
+                        </option>
+
+                        <option value="full-stack-developer">
+                            Full Stack Developer
+                        </option>
+
+                        <option value="python-developer">
+                            Python Developer
+                        </option>
+
+                        <option value="data-analyst">
+                            Data Analyst
+                        </option>
+
+                        <option value="machine-learning-engineer">
+                            Machine Learning Engineer
+                        </option>
+
+                    </select>
+
+                    <i class="bx bx-chevron-down"></i>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYZE BUTTON -->
+
+            <button
+                type="button"
+                class="analyze-btn"
+                id="analyzeBtn">
+
+                <span class="analyze-text">
+
+                    <i class="bx bx-sparkles"></i>
+
+                    Analyze Resume
+
+                </span>
+
+                <span class="analyze-arrow">
+                    <i class="bx bx-right-arrow-alt"></i>
+                </span>
+
+            </button>
+
+
+            <div class="security-text">
+
+                <i class="bx bx-shield-quarter"></i>
+
+                <span>
+
+                    “Your data is
+                    <strong>
+                        secure and confidential.
+                    </strong>
+
+                    Don’t worry.”
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             DASHBOARD
+        ====================================================== -->
+
+        <section
+            id="dashboardPage"
+            class="page">
+
+            <div class="page-heading dashboard-heading">
+
+                <h1>
+                    Welcome back, Shivaji! 👋
+                </h1>
+
+                <p>
+                    Track your resume performance
+                    and improve your career profile.
+                </p>
+
+            </div>
+
+
+            <!-- OVERVIEW -->
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-stat">
+
+                    <i class="bx bx-file"></i>
+
+                    <div>
+
+                        <small>
+                            Total Resumes
+                        </small>
+
+                        <strong id="totalAnalyses">
+                            5
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-stat">
+
+                    <i class="bx bx-target-lock"></i>
+
+                    <div>
+
+                        <small>
+                            Average ATS Score
+                        </small>
+
+                        <strong id="averageScore">
+                            78%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-stat">
+
+                    <i class="bx bx-trophy"></i>
+
+                    <div>
+
+                        <small>
+                            Best ATS Score
+                        </small>
+
+                        <strong id="bestScore">
+                            91%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-stat">
+
+                    <i class="bx bx-briefcase"></i>
+
+                    <div>
+
+                        <small>
+                            Jobs Analyzed
+                        </small>
+
+                        <strong id="jobsAnalyzed">
+                            8
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 LATEST ANALYSIS + ATS SCORE
+            ================================================== -->
+
+            <div class="dashboard-two-column">
+
+
+                <!-- LATEST ANALYSIS -->
+
+                <div
+                    class="content-panel latest-analysis-panel clickable-dashboard-feature"
+                    data-feature="report"
+                    role="button"
+                    tabindex="0">
+
+                    <div class="panel-title-row">
+
+                        <div>
+
+                            <h2>
+                                Latest Resume Analysis
+                            </h2>
+
+                            <p class="panel-subtitle">
+                                Your most recent resume performance.
+                            </p>
+
+                        </div>
+
+                        <span class="analysis-status">
+                            Completed
+                        </span>
+
+                    </div>
+
+
+                    <div id="latestDashboard">
+
+
+                        <!-- RESUME -->
+
+                        <div class="latest-resume-card">
+
+                            <div class="resume-file-icon">
+
+                                <i class="bx bxs-file-pdf"></i>
+
+                            </div>
+
+                            <div class="resume-file-info">
+
+                                <strong>
+                                    Shivaji_Resume.pdf
+                                </strong>
+
+                                <small>
+                                    Analyzed recently
+                                </small>
+
+                            </div>
+
+                            <div class="latest-score">
+
+                                <strong>
+                                    85%
+                                </strong>
+
+                                <small>
+                                    ATS Score
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DETAILS -->
+
+                        <div class="analysis-details-grid">
+
+
+                            <!-- ONLY SKILLS -->
+                            <div
+                                class="detail-box clickable-dashboard-feature"
+                                data-feature="skills"
+                                role="button"
+                                tabindex="0">
+
+                                <i class="bx bx-code-alt"></i>
+
+                                <div>
+
+                                    <small>
+                                        Skills Matched
+                                    </small>
+
+                                    <strong>
+                                        18 / 22
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ONLY KEYWORDS -->
+                            <div
+                                class="detail-box warning-detail clickable-dashboard-feature"
+                                data-feature="keywords"
+                                role="button"
+                                tabindex="0">
+
+                                <i class="bx bx-key"></i>
+
+                                <div>
+
+                                    <small>
+                                        Missing Keywords
+                                    </small>
+
+                                    <strong>
+                                        4
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- VIEW REPORT -->
+
+                        <button
+                            type="button"
+                            id="dashboardViewReportBtn"
+                            class="dashboard-view-btn">
+
+                            <i class="bx bx-show"></i>
+
+                            View Report
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ATS SCORE -->
+
+                <div
+                    class="content-panel ats-score-panel clickable-dashboard-feature"
+                    data-feature="ats"
+                    role="button"
+                    tabindex="0">
+
+                    <h2>
+                        ATS Score
+                    </h2>
+
+                    <p class="panel-subtitle">
+                        Your latest resume compatibility score.
+                    </p>
+
+                    <div class="ats-circle">
+
+                        <div>
+
+                            <strong>
+                                85%
+                            </strong>
+
+                            <span>
+                                Good Match
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <p class="ats-message">
+
+                        Your resume has a good ATS
+                        compatibility. Improve the
+                        missing keywords to get a
+                        higher score.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 SKILLS + SUGGESTIONS
+            ================================================== -->
+
+            <div class="dashboard-two-column">
+
+
+                <!-- SKILLS -->
+
+                <div
+                    class="content-panel skills-panel clickable-dashboard-feature"
+                    data-feature="skills"
+                    role="button"
+                    tabindex="0">
+
+                    <h2>
+                        Skills Analysis
+                    </h2>
+
+                    <p class="panel-subtitle">
+                        Skills matched with your selected target job role.
+                    </p>
+
+                    <small id="skillsRoleLabel"
+                        style="display:block;margin-top:6px;color:#7f8db3;font-size:12px;">
+                        Target Role: Backend Developer
+                    </small>
+
+                    <div class="skills-list" id="roleSkillsList">
+                    </div>
+
+                </div>
+
+
+                <!-- SUGGESTIONS -->
+
+                <div
+                    class="content-panel suggestions-panel clickable-dashboard-feature"
+                    data-feature="suggestions"
+                    role="button"
+                    tabindex="0">
+
+                    <h2>
+                        Resume Improvement Suggestions
+                    </h2>
+
+                    <p class="panel-subtitle">
+                        Simple ways to improve your resume.
+                    </p>
+
+                    <div class="suggestion-item">
+
+                        <i class="bx bx-key"></i>
+
+                        <span>
+                            Add more job-specific keywords.
+                        </span>
+
+                    </div>
+
+                    <div class="suggestion-item">
+
+                        <i class="bx bx-user"></i>
+
+                        <span>
+                            Improve your professional summary.
+                        </span>
+
+                    </div>
+
+                    <div class="suggestion-item">
+
+                        <i class="bx bx-trending-up"></i>
+
+                        <span>
+                            Add measurable achievements.
+                        </span>
+
+                    </div>
+
+                    <div class="suggestion-item">
+
+                        <i class="bx bx-list-check"></i>
+
+                        <span>
+                            Improve the skills section.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <div class="content-panel recent-activity-panel">
+
+                <div class="panel-title-row">
+
+                    <div>
+
+                        <h2>
+                            Recent Activity
+                        </h2>
+
+                        <p class="panel-subtitle">
+                            Your latest resume activities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="activity-list">
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            <i class="bx bx-check-circle"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Resume analyzed
+                            </strong>
+
+                            <small>
+                                Shivaji_Resume.pdf • 2 hours ago
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            <i class="bx bx-download"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Resume report downloaded
+                            </strong>
+
+                            <small>
+                                Yesterday
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            <i class="bx bx-upload"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                New resume uploaded
+                            </strong>
+
+                            <small>
+                                2 days ago
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             HISTORY
+        ====================================================== -->
+
+        <section
+            id="historyPage"
+            class="page">
+
+            <div class="page-heading">
+
+                <h1>
+                    Analysis History
+                </h1>
+
+                <p>
+                    Your previous resume analyses.
+                </p>
+
+            </div>
+
+            <div
+                class="history-list"
+                id="historyList">
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SAVED REPORTS
+        ====================================================== -->
+
+        <section
+            id="savedPage"
+            class="page">
+
+            <div class="page-heading">
+
+                <h1>
+                    Saved Reports
+                </h1>
+
+                <p>
+                    Your bookmarked resume reports.
+                </p>
+
+            </div>
+
+            <div
+                class="history-list"
+                id="savedList">
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             TIPS
+        ====================================================== -->
+
+        <section
+            id="tipsPage"
+            class="page">
+
+            <div class="page-heading">
+
+                <h1>
+                    Resume Tips &amp; Tricks
+                </h1>
+
+                <p>
+                    Improve your ATS compatibility.
+                </p>
+
+            </div>
+
+            <div class="tips-grid">
+
+                <article>
+
+                    <i class="bx bx-check-circle"></i>
+
+                    <h3>
+                        Use standard headings
+                    </h3>
+
+                    <p>
+                        Use sections such as Experience,
+                        Education, Skills and Projects.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <i class="bx bx-key"></i>
+
+                    <h3>
+                        Match job keywords
+                    </h3>
+
+                    <p>
+                        Include relevant technologies
+                        and skills from the job description.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <i class="bx bx-file"></i>
+
+                    <h3>
+                        Keep formatting simple
+                    </h3>
+
+                    <p>
+                        Avoid complicated tables,
+                        graphics and text inside images.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <i class="bx bx-trending-up"></i>
+
+                    <h3>
+                        Use measurable results
+                    </h3>
+
+                    <p>
+                        Add numbers and measurable
+                        achievements to your experience.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+     PROFILE
+====================================================== -->
+
+<section
+    id="profilePage"
+    class="page">
+
+    <div class="page-heading">
+
+        <h1>
+            Profile
+        </h1>
+
+        <p>
+            Manage your account information.
+        </p>
+
+    </div>
+
+    <div class="content-panel profile-panel">
+
+        <div class="large-avatar">
+            <img
+                src="Images/Saksenaji.jpeg"
+                alt="">
+        </div>
+
+        <h2>
+            Shiva Gautam
+        </h2>
+
+        <p>
+            shivaji40581149@gmail.com
+        </p>
+
+        <span class="profile-badge">
+            👑Personal Account👑
+        </span>
+
+    </div>
+
+</section>
+
+
+        <!-- =====================================================
+             SETTINGS
+        ====================================================== -->
+
+        <section
+            id="settingsPage"
+            class="page">
+
+            <div class="page-heading">
+
+                <h1>
+                    Settings
+                </h1>
+
+                <p>
+                    Customize your application.
+                </p>
+
+            </div>
+
+            <div class="content-panel settings-panel">
+
+                <label class="setting-row">
+
+                    <span>
+
+                        <strong>
+                            Dark Mode
+                        </strong>
+
+                        <small>
+                            Use the dark application theme.
+                        </small>
+
+                    </span>
+
+                    <input
+                        type="checkbox"
+                        id="darkModeToggle"
+                        checked>
+
+                    <span class="toggle"></span>
+
+                </label>
+
+                <label class="setting-row">
+
+                    <span>
+
+                        <strong>
+                            Notifications
+                        </strong>
+
+                        <small>
+                            Show analysis notifications.
+                        </small>
+
+                    </span>
+
+                    <input
+                        type="checkbox"
+                        id="notificationToggle"
+                        checked>
+
+                    <span class="toggle"></span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FEATURE DETAILS MODAL
+    ====================================================== -->
+
+    <div
+        class="modal-overlay feature-details-overlay"
+        id="featureDetailsModal"
+        aria-hidden="true">
+
+        <div class="feature-details-modal">
+
+            <button
+                class="modal-close"
+                id="closeFeatureDetails"
+                aria-label="Close feature details">
+
+                <i class="bx bx-x"></i>
+
+            </button>
+
+            <div class="feature-details-header">
+
+                <div
+                    id="featureDetailsIcon"
+                    class="feature-details-icon">
+
+                    <i class="bx bx-target-lock"></i>
+
+                </div>
+
+                <div>
+
+                    <small>
+                        AI Resume Analyzer
+                    </small>
+
+                    <h2 id="featureDetailsTitle">
+                        ATS Score
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <p
+                id="featureDetailsDescription"
+                class="feature-details-description">
+
+                Your resume compatibility score based on ATS criteria.
+
+            </p>
+
+            <div
+                id="featureDetailsBody"
+                class="feature-details-body">
+            </div>
+
+            <button
+                type="button"
+                class="feature-details-action"
+                id="featureDetailsAction">
+
+                <i class="bx bx-file-find"></i>
+
+                Analyze Resume
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RESULT MODAL
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="resultModal"
+        aria-hidden="true">
+
+        <div class="result-modal">
+
+            <button
+                class="modal-close"
+                id="closeResult">
+
+                <i class="bx bx-x"></i>
+
+            </button>
+
+            <div class="result-header">
+
+                <div>
+
+                    <small>
+                        Resume Analysis
+                    </small>
+
+                    <h2 id="resultFileName">
+                        Resume Report
+                    </h2>
+
+                </div>
+
+                <div class="score-circle">
+
+                    <span id="scoreValue">
+                        0
+                    </span>
+
+                    <small>
+                        /100
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div
+                class="score-message"
+                id="scoreMessage">
+
+                Analysis completed.
+
+            </div>
+
+            <div class="result-grid">
+
+                <div class="result-card">
+
+                    <i class="bx bx-code-alt"></i>
+
+                    <small>
+                        Detected Skills
+                    </small>
+
+                    <strong id="skillCount">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="result-card">
+
+                    <i class="bx bx-key"></i>
+
+                    <small>
+                        Matched Keywords
+                    </small>
+
+                    <strong id="keywordCount">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="result-card warning">
+
+                    <i class="bx bx-error-circle"></i>
+
+                    <small>
+                        Missing Keywords
+                    </small>
+
+                    <strong id="missingCount">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="result-section">
+
+                <h3>
+                    Skills Found
+                </h3>
+
+                <div
+                    class="chips"
+                    id="skillsList">
+                </div>
+
+            </div>
+
+            <div class="result-section">
+
+                <h3>
+                    Missing Keywords
+                </h3>
+
+                <div
+                    class="chips warning-chips"
+                    id="missingList">
+                </div>
+
+            </div>
+
+            <div class="result-section">
+
+                <h3>
+                    Suggestions
+                </h3>
+
+                <ul id="suggestionsList">
+                </ul>
+
+            </div>
+
+            <div class="result-actions">
+
+                <button
+                    class="secondary-btn"
+                    id="saveReportBtn">
+
+                    <i class="bx bx-bookmark"></i>
+
+                    Save Report
+
+                </button>
+
+                <button
+                    class="primary-btn"
+                    id="downloadReportBtn">
+
+                    <i class="bx bx-download"></i>
+
+                    Download Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        class="toast"
+        id="toast">
+
+        <i class="bx bx-check-circle"></i>
+
+        <span id="toastMessage">
+            Done
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         NOTIFICATION MODAL
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="notificationModal"
+        aria-hidden="true">
+
+        <div class="simple-modal notification-modal">
+
+            <button
+                class="modal-close"
+                id="closeNotificationModal"
+                aria-label="Close Notifications">
+
+                <i class="bx bx-x"></i>
+
+            </button>
+
+            <div
+                style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+
+                <div
+                    style="width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#061bff,#5b14db);font-size:20px;">
+
+                    <i class="bx bx-bell"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 style="margin:0;">
+                        Notifications
+                    </h2>
+
+                    <p
+                        style="margin:4px 0 0;color:#929ab3;font-size:12px;">
+
+                        Your latest resume updates
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div
+                style="padding:14px;border:1px solid rgba(69,91,174,.35);border-radius:12px;background:rgba(6,18,45,.55);">
+
+                <strong
+                    style="display:block;margin-bottom:6px;">
+
+                    Resume analysis is up to date
+
+                </strong>
+
+                <span
+                    style="color:#929ab3;font-size:12px;">
+
+                    No new notifications at the moment.
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         AI RESUME ASSISTANT
+    ====================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="simpleModal"
+        aria-hidden="true">
+
+        <div class="simple-modal ai-chat-modal">
+
+            <div class="ai-chat-header">
+
+                <div class="ai-chat-brand">
+
+                    <div class="ai-chat-logo">
+
+                        <span>
+                            AI
+                        </span>
+
+                        <b>
+                            ✦
+                        </b>
+
+                    </div>
+
+                    <div>
+
+                        <h2 id="simpleModalTitle">
+                            Resume AI
+                        </h2>
+
+                        <p>
+                            Ask anything about your resume
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="modal-close"
+                    id="closeSimpleModal"
+                    aria-label="Close AI Assistant">
+
+                    <i class="bx bx-x"></i>
+
+                </button>
+
+            </div>
+
+            <div
+                class="ai-chat-messages"
+                id="aiChatMessages"
+                aria-live="polite">
+
+                <div class="ai-chat-message ai-message">
+
+                    <div class="ai-message-icon">
+                        AI
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Resume AI
+                        </strong>
+
+                        <p>
+                            Upload and analyze your resume first. Then ask me
+                            about your skills, missing keywords, ATS score,
+                            summary, experience, or improvements.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="ai-quick-prompts">
+
+                <button
+                    type="button"
+                    data-question="What are my strongest skills?">
+
+                    My strengths
+
+                </button>
+
+                <button
+                    type="button"
+                    data-question="Which skills or keywords are missing from my resume?">
+
+                    Missing skills
+
+                </button>
+
+                <button
+                    type="button"
+                    data-question="How can I improve my resume summary?">
+
+                    Improve summary
+
+                </button>
+
+            </div>
+
+            <form
+                class="ai-chat-input"
+                id="aiChatForm">
+
+                <input
+                    type="text"
+                    id="aiChatInput"
+                    placeholder="Ask a question about your resume..."
+                    autocomplete="off">
+
+                <button
+                    type="submit"
+                    aria-label="Send question">
+
+                    <i class="bx bx-send"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         AI ASSISTANT SCRIPT
+    ====================================================== -->
+
+    <script>
+
+    (function () {
+
+        const assistantBtn =
+            document.getElementById("assistantBtn");
+
+        const modal =
+            document.getElementById("simpleModal");
+
+        const closeBtn =
+            document.getElementById("closeSimpleModal");
+
+        const chatForm =
+            document.getElementById("aiChatForm");
+
+        const chatInput =
+            document.getElementById("aiChatInput");
+
+        const chatMessages =
+            document.getElementById("aiChatMessages");
+
+        const quickPrompts =
+            document.querySelectorAll(".ai-quick-prompts button");
+
+        if (!assistantBtn || !modal || !chatForm) return;
+
+
+        function openAssistant() {
+
+            modal.classList.add("active");
+
+            modal.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+            setTimeout(function () {
+
+                if (chatInput) {
+                    chatInput.focus();
+                }
+
+            }, 80);
+
+        }
+
+
+        function closeAssistant() {
+
+            modal.classList.remove("active");
+
+            modal.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+        }
+
+
+        assistantBtn.addEventListener(
+            "click",
+            openAssistant
+        );
+
+
+        if (closeBtn) {
+
+            closeBtn.addEventListener(
+                "click",
+                closeAssistant
+            );
+
+        }
+
+
+        modal.addEventListener(
+            "click",
+            function (event) {
+
+                if (event.target === modal) {
+                    closeAssistant();
+                }
+
+            }
+        );
+
+
+        function addMessage(text, type) {
+
+            const message =
+                document.createElement("div");
+
+            message.className =
+                "ai-chat-message " +
+                (
+                    type === "user"
+                        ? "user-message"
+                        : "ai-message"
+                );
+
+
+            if (type === "user") {
+
+                message.innerHTML = `
+                    <div class="user-message-icon">You</div>
+                    <div><p></p></div>
+                `;
+
+            } else {
+
+                message.innerHTML = `
+                    <div class="ai-message-icon">AI</div>
+                    <div>
+                        <strong>Resume AI</strong>
+                        <p></p>
+                    </div>
+                `;
+
+            }
+
+
+            const paragraph =
+                message.querySelector("p");
+
+            if (paragraph) {
+                paragraph.textContent = text;
+            }
+
+
+            chatMessages.appendChild(message);
+
+            chatMessages.scrollTop =
+                chatMessages.scrollHeight;
+
+        }
+
+
+        function getListValues(selector) {
+
+            return Array.from(
+                document.querySelectorAll(selector)
+            )
+            .map(function (item) {
+
+                return item.textContent
+                    .replace(/[✓✕]/g, "")
+                    .trim();
+
+            })
+            .filter(Boolean);
+
+        }
+
+
+        function getResumeData() {
+
+            return {
+
+                fileName:
+                    document
+                        .getElementById("fileName")
+                        ?.textContent
+                        .trim() || "",
+
+                score:
+                    document
+                        .getElementById("scoreValue")
+                        ?.textContent
+                        .trim() || "",
+
+                skills:
+                    getListValues(
+                        "#skillsList .chip, #skillsList span"
+                    ),
+
+                missing:
+                    getListValues(
+                        "#missingList .chip, #missingList span"
+                    ),
+
+                suggestions:
+                    getListValues(
+                        "#suggestionsList li"
+                    )
+
+            };
+
+        }
+
+
+        function answerQuestion(question) {
+
+            const q =
+                question.toLowerCase().trim();
+
+            const data =
+                getResumeData();
+
+
+            const hasResume =
+                !!data.fileName ||
+                !!data.score ||
+                data.skills.length > 0 ||
+                data.missing.length > 0;
+
+
+            if (!hasResume) {
+
+                return "Please upload and analyze your resume first. After the analysis, I can answer questions using your resume results.";
+
+            }
+
+
+            if (
+                q.includes("strong") ||
+                q.includes("strength") ||
+                q.includes("skill")
+            ) {
+
+                if (data.skills.length) {
+
+                    return "Your detected strengths include: " +
+                        data.skills
+                            .slice(0, 10)
+                            .join(", ") +
+                        ". These are the skills currently matched in your resume analysis.";
+
+                }
+
+                return "Your resume analysis does not have detected skills available yet.";
+
+            }
+
+
+            if (
+                q.includes("missing") ||
+                q.includes("keyword") ||
+                q.includes("gap")
+            ) {
+
+                if (data.missing.length) {
+
+                    return "The missing keywords or skills currently shown are: " +
+                        data.missing
+                            .slice(0, 10)
+                            .join(", ") +
+                        ". Add only the ones you genuinely have experience with.";
+
+                }
+
+                return "No missing keywords are currently listed in the analysis.";
+
+            }
+
+
+            if (
+                q.includes("ats") ||
+                q.includes("score") ||
+                q.includes("rating")
+            ) {
+
+                if (data.score) {
+
+                    return "Your current ATS score is " +
+                        data.score +
+                        "/100. Check the missing keywords and suggestions to improve it.";
+
+                }
+
+                return "Your ATS score is not available yet.";
+
+            }
+
+
+            if (
+                q.includes("summary") ||
+                q.includes("profile")
+            ) {
+
+                return "Keep your summary focused on your target role, strongest relevant skills, experience, and measurable results. Avoid generic lines and match the job description naturally.";
+
+            }
+
+
+            if (
+                q.includes("improve") ||
+                q.includes("better") ||
+                q.includes("fix") ||
+                q.includes("change")
+            ) {
+
+                if (data.suggestions.length) {
+
+                    return "The current analysis suggests: " +
+                        data.suggestions
+                            .slice(0, 4)
+                            .join(" • ") +
+                        ".";
+
+                }
+
+                return "Focus on job-specific keywords, measurable achievements, relevant skills, and a clear professional summary.";
+
+            }
+
+
+            return "I can clear resume-related doubts using the available analysis data. Try asking about your strengths, missing keywords, ATS score, summary, or improvement suggestions.";
+
+        }
+
+
+        function submitQuestion(question) {
+
+            const cleanQuestion =
+                question.trim();
+
+            if (!cleanQuestion) return;
+
+
+            addMessage(
+                cleanQuestion,
+                "user"
+            );
+
+
+            chatInput.value = "";
+
+
+            setTimeout(function () {
+
+                addMessage(
+                    answerQuestion(cleanQuestion),
+                    "ai"
+                );
+
+            }, 250);
+
+        }
+
+
+        chatForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+                submitQuestion(
+                    chatInput.value
+                );
+
+            }
+        );
+
+
+        quickPrompts.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        submitQuestion(
+                            button.dataset.question || ""
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key === "Escape" &&
+                    modal.classList.contains("active")
+                ) {
+
+                    closeAssistant();
+
+                }
+
+            }
+        );
+
+    })();
+
+    </script>
+
+
+    <!-- =====================================================
+         NOTIFICATION SCRIPT
+    ====================================================== -->
+
+    <script>
+
+    (function () {
+
+        const notificationBtn =
+            document.getElementById("notificationBtn");
+
+        const notificationModal =
+            document.getElementById("notificationModal");
+
+        const closeNotificationModal =
+            document.getElementById(
+                "closeNotificationModal"
+            );
+
+
+        if (
+            !notificationBtn ||
+            !notificationModal
+        ) return;
+
+
+        function openNotifications() {
+
+            notificationModal.classList.add(
+                "active"
+            );
+
+            notificationModal.style.display =
+                "flex";
+
+            notificationModal.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+        }
+
+
+        function closeNotifications() {
+
+            notificationModal.classList.remove(
+                "active"
+            );
+
+            notificationModal.style.display =
+                "none";
+
+            notificationModal.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+        }
+
+
+        notificationBtn.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                openNotifications();
+
+            },
+            true
+        );
+
+
+        if (closeNotificationModal) {
+
+            closeNotificationModal.addEventListener(
+                "click",
+                closeNotifications
+            );
+
+        }
+
+
+        notificationModal.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    event.target ===
+                    notificationModal
+                ) {
+
+                    closeNotifications();
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key === "Escape" &&
+                    notificationModal.classList.contains(
+                        "active"
+                    )
+                ) {
+
+                    closeNotifications();
+
+                }
+
+            }
+        );
+
+    })();
+
+    </script>
+
+
+    <!-- =====================================================
+         MAIN CLICK / PAGE / FEATURE SCRIPT
+         FIXED
+    ====================================================== -->
+
+    <script>
+
+    (function () {
+
+        "use strict";
+
+
+        /* =====================================================
+           PAGE NAVIGATION
+        ====================================================== */
+
+        const pages = {
+
+            analyze:
+                document.getElementById("analyzePage"),
+
+            dashboard:
+                document.getElementById("dashboardPage"),
+
+            history:
+                document.getElementById("historyPage"),
+
+            saved:
+                document.getElementById("savedPage"),
+
+            tips:
+                document.getElementById("tipsPage"),
+
+            profile:
+                document.getElementById("profilePage"),
+
+            settings:
+                document.getElementById("settingsPage")
+
+        };
+
+
+        const navItems =
+            document.querySelectorAll(
+                ".sidebar-nav .nav-item"
+            );
+
+
+        function showPage(pageName) {
+
+            if (!pages[pageName]) return;
+
+
+            Object.keys(pages).forEach(
+                function (key) {
+
+                    if (pages[key]) {
+
+                        pages[key]
+                            .classList
+                            .remove(
+                                "active-page"
+                            );
+
+                    }
+
+                }
+            );
+
+
+            pages[pageName]
+                .classList
+                .add("active-page");
+
+
+            navItems.forEach(
+                function (item) {
+
+                    item.classList.toggle(
+                        "active",
+                        item.dataset.page ===
+                        pageName
+                    );
+
+                }
+            );
+
+
+            const mainContent =
+                document.querySelector(
+                    ".main-content"
+                );
+
+
+            if (mainContent) {
+
+                mainContent.scrollTop = 0;
+
+            }
+
+
+            history.replaceState(
+                null,
+                "",
+                "#" + pageName
+            );
+
+        }
+
+
+        navItems.forEach(
+            function (item) {
+
+                item.addEventListener(
+                    "click",
+                    function (event) {
+
+                        event.preventDefault();
+
+                        event.stopPropagation();
+
+                        showPage(
+                            item.dataset.page
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        const initialPage =
+            location.hash.replace("#", "");
+
+
+        if (pages[initialPage]) {
+
+            showPage(initialPage);
+
+        } else {
+
+            showPage("analyze");
+
+        }
+
+
+        /* =====================================================
+           FEATURE MODAL
+        ====================================================== */
+
+        const featureModal =
+            document.getElementById(
+                "featureDetailsModal"
+            );
+
+        const closeFeatureDetails =
+            document.getElementById(
+                "closeFeatureDetails"
+            );
+
+        const featureTitle =
+            document.getElementById(
+                "featureDetailsTitle"
+            );
+
+        const featureDescription =
+            document.getElementById(
+                "featureDetailsDescription"
+            );
+
+        const featureBody =
+            document.getElementById(
+                "featureDetailsBody"
+            );
+
+        const featureIcon =
+            document.getElementById(
+                "featureDetailsIcon"
+            );
+
+        const featureAction =
+            document.getElementById(
+                "featureDetailsAction"
+            );
+
+
+        const featureData = {
+
+            ats: {
+
+                title:
+                    "ATS Score",
+
+                icon:
+                    "bx-target-lock",
+
+                description:
+                    "Get your resume scored based on ATS criteria.",
+
+                body:
+                    '<div class="feature-result-highlight">' +
+                    '<strong id="featureAtsValue">85%</strong>' +
+                    '<span>Current demo ATS Score</span>' +
+                    '</div>' +
+
+                    '<ul>' +
+
+                    '<li>Checks resume structure and readability.</li>' +
+
+                    '<li>Checks job-relevant keywords.</li>' +
+
+                    '<li>Shows areas that can improve the ATS score.</li>' +
+
+                    '</ul>'
+
+            },
+
+
+            skills: {
+
+                title:
+                    "Skill Insights",
+
+                icon:
+                    "bx-bar-chart-alt-2",
+
+                description:
+                    "Identify your strong skills and weaknesses.",
+
+                body:
+                    '<div class="feature-info-grid">' +
+
+                    '<div>' +
+                    '<strong>Matched</strong>' +
+                    '<span>Python, HTML, CSS, JavaScript, SQL, Flask</span>' +
+                    '</div>' +
+
+                    '<div>' +
+                    '<strong>Needs Attention</strong>' +
+                    '<span>React</span>' +
+                    '</div>' +
+
+                    '</div>' +
+
+                    '<p class="feature-note">' +
+                    'After real resume analysis, these values will come from the extracted resume data.' +
+                    '</p>'
+
+            },
+
+
+            keywords: {
+
+                title:
+                    "Missing Keywords",
+
+                icon:
+                    "bx-search-alt",
+
+                description:
+                    "Find missing keywords to rank higher.",
+
+                body:
+                    '<div class="feature-keyword-list">' +
+
+                    '<span>REST API</span>' +
+                    '<span>Git</span>' +
+                    '<span>Docker</span>' +
+
+                    '</div>' +
+
+                    '<p class="feature-note">' +
+                    'Only add keywords that genuinely match your skills and experience.' +
+                    '</p>'
+
+            },
+
+
+            suggestions: {
+
+                title:
+                    "Smart Suggestions",
+
+                icon:
+                    "bx-rocket",
+
+                description:
+                    "Get AI-powered tips to improve your resume.",
+
+                body:
+                    '<ul>' +
+
+                    '<li>Add more job-specific keywords.</li>' +
+
+                    '<li>Improve your professional summary.</li>' +
+
+                    '<li>Add measurable achievements.</li>' +
+
+                    '<li>Improve the skills section.</li>' +
+
+                    '</ul>'
+
+            }
+
+        };
+
+
+        function openFeature(featureName) {
+
+            const data =
+                featureData[featureName];
+
+
+            if (
+                !data ||
+                !featureModal
+            ) return;
+
+
+            featureTitle.textContent =
+                data.title;
+
+
+            featureDescription.textContent =
+                data.description;
+
+
+            featureBody.innerHTML =
+                data.body;
+
+
+            featureIcon.innerHTML =
+                '<i class="bx ' +
+                data.icon +
+                '"></i>';
+
+
+            featureModal.classList.add(
+                "active"
+            );
+
+
+            featureModal.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+        }
+
+
+        function closeFeature() {
+
+            if (!featureModal) return;
+
+
+            featureModal.classList.remove(
+                "active"
+            );
+
+
+            featureModal.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+        }
+
+
+        document
+            .querySelectorAll(
+                ".clickable-feature"
+            )
+            .forEach(
+                function (card) {
+
+                    card.setAttribute(
+                        "role",
+                        "button"
+                    );
+
+                    card.setAttribute(
+                        "tabindex",
+                        "0"
+                    );
+
+
+                    card.addEventListener(
+                        "click",
+                        function (event) {
+
+                            event.preventDefault();
+
+                            event.stopPropagation();
+
+                            openFeature(
+                                card.dataset.feature
+                            );
+
+                        }
+                    );
+
+
+                    card.addEventListener(
+                        "keydown",
+                        function (event) {
+
+                            if (
+                                event.key ===
+                                    "Enter" ||
+                                event.key ===
+                                    " "
+                            ) {
+
+                                event.preventDefault();
+
+                                openFeature(
+                                    card.dataset.feature
+                                );
+
+                            }
+
+                        }
+                    );
+
+                }
+            );
+
+
+        if (closeFeatureDetails) {
+
+            closeFeatureDetails.addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                    closeFeature();
+
+                }
+            );
+
+        }
+
+
+        if (featureModal) {
+
+            featureModal.addEventListener(
+                "click",
+                function (event) {
+
+                    if (
+                        event.target ===
+                        featureModal
+                    ) {
+
+                        closeFeature();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           FEATURE MODAL ACTION
+        ====================================================== */
+
+        if (featureAction) {
+
+            featureAction.addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                    closeFeature();
+
+                    showPage("analyze");
+
+
+                    const uploadBox =
+                        document.getElementById(
+                            "dropZone"
+                        );
+
+
+                    if (uploadBox) {
+
+                        uploadBox.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           DASHBOARD VIEW REPORT
+        ====================================================== */
+
+        const dashboardViewReportBtn =
+            document.getElementById(
+                "dashboardViewReportBtn"
+            );
+
+
+        const resultModal =
+            document.getElementById(
+                "resultModal"
+            );
+
+
+        if (
+            dashboardViewReportBtn &&
+            resultModal
+        ) {
+
+            dashboardViewReportBtn.addEventListener(
+                "click",
+                function (event) {
+
+                    /*
+                     IMPORTANT:
+                     Button ko parent Latest Resume Analysis
+                     ke click event se alag rakha gaya hai.
+                    */
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                    resultModal.classList.add(
+                        "active"
+                    );
+
+                    resultModal.style.display =
+                        "flex";
+
+                    resultModal.setAttribute(
+                        "aria-hidden",
+                        "false"
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           PROFILE
+        ====================================================== */
+
+        const profileButton =
+            document.getElementById(
+                "profileButton"
+            );
+
+
+        if (profileButton) {
+
+            profileButton.addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    showPage("profile");
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           RESULT MODAL CLOSE
+        ====================================================== */
+
+        const closeResult =
+            document.getElementById(
+                "closeResult"
+            );
+
+
+        if (closeResult && resultModal) {
+
+            closeResult.addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                    resultModal.classList.remove(
+                        "active"
+                    );
+
+                    resultModal.style.display =
+                        "none";
+
+                    resultModal.setAttribute(
+                        "aria-hidden",
+                        "true"
+                    );
+
+                }
+            );
+
+
+            resultModal.addEventListener(
+                "click",
+                function (event) {
+
+                    if (
+                        event.target ===
+                        resultModal
+                    ) {
+
+                        resultModal.classList.remove(
+                            "active"
+                        );
+
+                        resultModal.style.display =
+                            "none";
+
+                        resultModal.setAttribute(
+                            "aria-hidden",
+                            "true"
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           ESCAPE KEY
+        ====================================================== */
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key !== "Escape") {
+                    return;
+                }
+
+
+                if (
+                    featureModal &&
+                    featureModal.classList.contains(
+                        "active"
+                    )
+                ) {
+
+                    closeFeature();
+
+                }
+
+
+                if (
+                    resultModal &&
+                    resultModal.classList.contains(
+                        "active"
+                    )
+                ) {
+
+                    resultModal.classList.remove(
+                        "active"
+                    );
+
+                    resultModal.style.display =
+                        "none";
+
+                    resultModal.setAttribute(
+                        "aria-hidden",
+                        "true"
+                    );
+
+                }
+
+            }
+        );
+
+    })();
+
+    </script>
+
+
+    <!-- =====================================================
+         DASHBOARD DATA CONNECTION - FIXED
+    ====================================================== -->
+
+    <script>
+
+    (function () {
+
+        "use strict";
+
+
+        const STORAGE_KEY =
+            "aiResumeAnalyzerAnalyses";
+
+        const HISTORY_RESET_KEY =
+            "aiResumeAnalyzerHistoryCleared";
+
+        if (!localStorage.getItem(HISTORY_RESET_KEY)) {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.setItem(HISTORY_RESET_KEY, "1");
+        }
+
+
+        // No permanent/default history records.
+        // History contains only resumes actually analyzed by the user.
+        const defaultRecords = [];
+
+
+        function getRecords() {
+
+            try {
+
+                const stored =
+                    JSON.parse(
+                        localStorage.getItem(
+                            STORAGE_KEY
+                        )
+                    );
+
+                if (Array.isArray(stored) && stored.length) {
+                    // Remove any old demo/permanent records.
+                    return stored.filter(function (record) {
+                        return ![1, 2, 3, 4, 5].includes(Number(record.id));
+                    });
+                }
+
+            } catch (error) {}
+
+            // No analyzed resume yet.
+            return [];
+
+        }
+
+
+        function saveRecords(records) {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(records)
+            );
+
+        }
+
+
+        function getLatest(records) {
+
+            return (
+                records[
+                    records.length - 1
+                ] || null
+            );
+
+        }
+
+
+        function setText(id, value) {
+
+            const element =
+                document.getElementById(id);
+
+
+            if (element) {
+                element.textContent = value;
+            }
+
+        }
+
+
+        function escapeHtml(value) {
+
+            return String(value)
+                .replace(
+                    /[&<>'"]/g,
+                    function (character) {
+
+                        return {
+
+                            "&":
+                                "&amp;",
+
+                            "<":
+                                "&lt;",
+
+                            ">":
+                                "&gt;",
+
+                            "'":
+                                "&#39;",
+
+                            '"':
+                                "&quot;"
+
+                        }[character];
+
+                    }
+                );
+
+        }
+
+
+        /* =====================================================
+           DASHBOARD RENDER
+        ====================================================== */
+
+        function renderDashboard() {
+
+            const records =
+                getRecords();
+
+
+            if (!records.length) {
+                return;
+            }
+
+
+            const scores =
+                records
+                    .map(
+                        function (record) {
+                            return Number(
+                                record.score
+                            );
+                        }
+                    )
+                    .filter(
+                        Number.isFinite
+                    );
+
+
+            const average =
+                scores.length
+                    ? Math.round(
+                        scores.reduce(
+                            function (
+                                total,
+                                value
+                            ) {
+                                return total + value;
+                            },
+                            0
+                        ) / scores.length
+                    )
+                    : 0;
+
+
+            const best =
+                scores.length
+                    ? Math.max(...scores)
+                    : 0;
+
+
+            const jobs =
+                records.reduce(
+                    function (
+                        total,
+                        record
+                    ) {
+
+                        return total +
+                            (
+                                Number(
+                                    record.jobs
+                                ) || 1
+                            );
+
+                    },
+                    0
+                );
+
+
+            const latest =
+                getLatest(records);
+
+
+            setText(
+                "totalAnalyses",
+                records.length
+            );
+
+
+            setText(
+                "averageScore",
+                average + "%"
+            );
+
+
+            setText(
+                "bestScore",
+                best + "%"
+            );
+
+
+            setText(
+                "jobsAnalyzed",
+                jobs
+            );
+
+
+            if (!latest) {
+                return;
+            }
+
+
+            const latestFile =
+                document.querySelector(
+                    ".resume-file-info strong"
+                );
+
+
+            const latestTime =
+                document.querySelector(
+                    ".resume-file-info small"
+                );
+
+
+            const latestScore =
+                document.querySelector(
+                    ".latest-score strong"
+                );
+
+
+            const matched =
+                document.querySelector(
+                    ".analysis-details-grid .detail-box:not(.warning-detail) strong"
+                );
+
+
+            const missingCount =
+                document.querySelector(
+                    ".analysis-details-grid .warning-detail strong"
+                );
+
+
+            const atsScore =
+                document.querySelector(
+                    ".ats-score-panel .ats-circle strong"
+                );
+
+
+            const atsLabel =
+                document.querySelector(
+                    ".ats-score-panel .ats-circle span"
+                );
+
+
+            const atsMessage =
+                document.querySelector(
+                    ".ats-score-panel .ats-message"
+                );
+
+
+            if (latestFile) {
+
+                latestFile.textContent =
+                    latest.fileName;
+
+            }
+
+
+            if (latestTime) {
+
+                latestTime.textContent =
+                    "Analyzed " +
+                    (
+                        latest.time ||
+                        "recently"
+                    );
+
+            }
+
+
+            if (latestScore) {
+
+                latestScore.textContent =
+                    latest.score + "%";
+
+            }
+
+
+            if (matched) {
+
+                matched.textContent =
+                    (
+                        latest.matched ||
+                        0
+                    ) +
+                    " / " +
+                    (
+                        latest.total ||
+                        0
+                    );
+
+            }
+
+
+            if (missingCount) {
+
+                missingCount.textContent =
+                    (
+                        latest.missing ||
+                        []
+                    ).length;
+
+            }
+
+
+            if (atsScore) {
+
+                atsScore.textContent =
+                    latest.score + "%";
+
+            }
+
+
+            if (atsLabel) {
+
+                atsLabel.textContent =
+                    latest.score >= 80
+                        ? "Good Match"
+                        : latest.score >= 60
+                            ? "Needs Improvement"
+                            : "Low Match";
+
+            }
+
+
+            if (atsMessage) {
+
+                atsMessage.textContent =
+                    latest.score >= 80
+
+                        ? "Your resume has a good ATS compatibility. Improve the missing keywords to get a higher score."
+
+                        : "Improve the missing keywords and resume structure to increase your ATS compatibility.";
+
+            }
+
+
+            /* =================================================
+               SKILLS PANEL
+            ================================================== */
+
+            const skillsList =
+                document.querySelector(
+                    ".skills-panel .skills-list"
+                );
+
+
+            if (skillsList) {
+
+                skillsList.innerHTML = "";
+
+
+                (
+                    latest.skills ||
+                    []
+                ).forEach(
+                    function (skill) {
+
+                        const span =
+                            document.createElement(
+                                "span"
+                            );
+
+
+                        span.className =
+                            "skill-chip matched";
+
+
+                        span.innerHTML =
+                            escapeHtml(skill) +
+                            ' <i class="bx bx-check"></i>';
+
+
+                        skillsList.appendChild(
+                            span
+                        );
+
+                    }
+                );
+
+
+                (
+                    latest.missing ||
+                    []
+                )
+                .slice(0, 4)
+                .forEach(
+                    function (skill) {
+
+                        const span =
+                            document.createElement(
+                                "span"
+                            );
+
+
+                        span.className =
+                            "skill-chip missing";
+
+
+                        span.innerHTML =
+                            escapeHtml(skill) +
+                            ' <i class="bx bx-x"></i>';
+
+
+                        skillsList.appendChild(
+                            span
+                        );
+
+                    }
+                );
+
+            }
+
+
+            /* =================================================
+               SUGGESTIONS
+            ================================================== */
+
+            const suggestionsPanel =
+                document.querySelector(
+                    ".suggestions-panel"
+                );
+
+
+            if (suggestionsPanel) {
+
+                const items =
+                    suggestionsPanel.querySelectorAll(
+                        ".suggestion-item span"
+                    );
+
+
+                (
+                    latest.suggestions ||
+                    []
+                )
+                .slice(0, 4)
+                .forEach(
+                    function (
+                        suggestion,
+                        index
+                    ) {
+
+                        if (items[index]) {
+
+                            items[index]
+                                .textContent =
+                                suggestion;
+
+                        }
+
+                    }
+                );
+
+            }
+
+        }
+
+
+        /* =====================================================
+           GET LATEST
+        ====================================================== */
+
+        function getLatestData() {
+
+            return (
+                getLatest(
+                    getRecords()
+                ) ||
+                defaultRecords[
+                    defaultRecords.length - 1
+                ]
+            );
+
+        }
+
+
+        /* =====================================================
+           DYNAMIC FEATURE
+        ====================================================== */
+
+        function openDynamicFeature(type) {
+
+            const modal =
+                document.getElementById(
+                    "featureDetailsModal"
+                );
+
+
+            const title =
+                document.getElementById(
+                    "featureDetailsTitle"
+                );
+
+
+            const description =
+                document.getElementById(
+                    "featureDetailsDescription"
+                );
+
+
+            const body =
+                document.getElementById(
+                    "featureDetailsBody"
+                );
+
+
+            const icon =
+                document.getElementById(
+                    "featureDetailsIcon"
+                );
+
+
+            const action =
+                document.getElementById(
+                    "featureDetailsAction"
+                );
+
+
+            const latest =
+                getLatestData();
+
+
+            if (
+                !modal ||
+                !latest
+            ) return;
+
+
+            let html = "";
+
+            let heading = "";
+
+            let desc = "";
+
+            let iconName =
+                "bx-target-lock";
+
+
+            /* =================================================
+               ATS
+            ================================================== */
+
+            if (type === "ats") {
+
+                heading =
+                    "ATS Score";
+
+
+                desc =
+                    "Your latest resume compatibility score based on ATS criteria.";
+
+
+                iconName =
+                    "bx-target-lock";
+
+
+                html =
+                    '<div class="feature-result-highlight">' +
+
+                    '<strong>' +
+                    Number(latest.score) +
+                    '%' +
+                    '</strong>' +
+
+                    '<span>Current ATS Score</span>' +
+
+                    '</div>' +
+
+                    '<ul>' +
+
+                    '<li>Resume structure and readability are considered.</li>' +
+
+                    '<li>Job-relevant keywords are checked.</li>' +
+
+                    '<li>Missing keywords can lower the score.</li>' +
+
+                    '</ul>';
+
+            }
+
+
+            /* =================================================
+               SKILLS
+            ================================================== */
+
+            else if (type === "skills") {
+
+                heading =
+                    "Skill Insights";
+
+
+                desc =
+                    "Skills detected in your latest resume analysis.";
+
+
+                iconName =
+                    "bx-bar-chart-alt-2";
+
+
+                html =
+                    '<div class="feature-info-grid">' +
+
+                    '<div>' +
+
+                    '<strong>Matched Skills (' +
+                    (
+                        latest.skills ||
+                        []
+                    ).length +
+                    ')</strong>' +
+
+                    '<span>' +
+
+                    escapeHtml(
+                        (
+                            latest.skills ||
+                            []
+                        ).join(", ") ||
+                        "None"
+                    ) +
+
+                    '</span>' +
+
+                    '</div>' +
+
+                    '<div>' +
+
+                    '<strong>Missing / Needs Attention (' +
+                    (
+                        latest.missing ||
+                        []
+                    ).length +
+                    ')</strong>' +
+
+                    '<span>' +
+
+                    escapeHtml(
+                        (
+                            latest.missing ||
+                            []
+                        ).join(", ") ||
+                        "None"
+                    ) +
+
+                    '</span>' +
+
+                    '</div>' +
+
+                    '</div>';
+
+            }
+
+
+            /* =================================================
+               KEYWORDS
+            ================================================== */
+
+            else if (
+                type === "keywords"
+            ) {
+
+                heading =
+                    "Missing Keywords";
+
+
+                desc =
+                    "Missing job-relevant keywords from your latest resume analysis.";
+
+
+                iconName =
+                    "bx-search-alt";
+
+
+                html =
+                    '<div class="feature-keyword-list">' +
+
+                    (
+                        (
+                            latest.missing ||
+                            []
+                        )
+                        .map(
+                            function (keyword) {
+
+                                return (
+                                    '<span>' +
+                                    escapeHtml(
+                                        keyword
+                                    ) +
+                                    '</span>'
+                                );
+
+                            }
+                        )
+                        .join("") ||
+
+                        '<span>No missing keywords</span>'
+                    ) +
+
+                    '</div>' +
+
+                    '<p class="feature-note">' +
+
+                    'Only add keywords that genuinely match your skills and experience.' +
+
+                    '</p>';
+
+            }
+
+
+            /* =================================================
+               SUGGESTIONS
+            ================================================== */
+
+            else if (
+                type === "suggestions"
+            ) {
+
+                heading =
+                    "Smart Suggestions";
+
+
+                desc =
+                    "Resume improvement suggestions from your latest analysis.";
+
+
+                iconName =
+                    "bx-rocket";
+
+
+                html =
+                    '<ul>' +
+
+                    (
+                        (
+                            latest.suggestions ||
+                            []
+                        )
+                        .map(
+                            function (suggestion) {
+
+                                return (
+                                    '<li>' +
+                                    escapeHtml(
+                                        suggestion
+                                    ) +
+                                    '</li>'
+                                );
+
+                            }
+                        )
+                        .join("") ||
+
+                        '<li>No suggestions available.</li>'
+                    ) +
+
+                    '</ul>';
+
+            }
+
+
+            /* =================================================
+               REPORT
+            ================================================== */
+
+            else if (type === "report") {
+
+                const resultModal =
+                    document.getElementById(
+                        "resultModal"
+                    );
+
+
+                if (resultModal) {
+
+                    const name =
+                        document.getElementById(
+                            "resultFileName"
+                        );
+
+
+                    const score =
+                        document.getElementById(
+                            "scoreValue"
+                        );
+
+
+                    const skillCount =
+                        document.getElementById(
+                            "skillCount"
+                        );
+
+
+                    const keywordCount =
+                        document.getElementById(
+                            "keywordCount"
+                        );
+
+
+                    const missingCount =
+                        document.getElementById(
+                            "missingCount"
+                        );
+
+
+                    if (name) {
+
+                        name.textContent =
+                            latest.fileName;
+
+                    }
+
+
+                    if (score) {
+
+                        score.textContent =
+                            latest.score;
+
+                    }
+
+
+                    if (skillCount) {
+
+                        skillCount.textContent =
+                            (
+                                latest.skills ||
+                                []
+                            ).length;
+
+                    }
+
+
+                    if (keywordCount) {
+
+                        keywordCount.textContent =
+                            latest.matched ||
+                            0;
+
+                    }
+
+
+                    if (missingCount) {
+
+                        missingCount.textContent =
+                            (
+                                latest.missing ||
+                                []
+                            ).length;
+
+                    }
+
+
+                    const sl =
+                        document.getElementById(
+                            "skillsList"
+                        );
+
+
+                    const ml =
+                        document.getElementById(
+                            "missingList"
+                        );
+
+
+                    const sug =
+                        document.getElementById(
+                            "suggestionsList"
+                        );
+
+
+                    if (sl) {
+
+                        sl.innerHTML =
+                            (
+                                latest.skills ||
+                                []
+                            )
+                            .map(
+                                function (skill) {
+
+                                    return (
+                                        '<span class="chip">' +
+                                        escapeHtml(
+                                            skill
+                                        ) +
+                                        '</span>'
+                                    );
+
+                                }
+                            )
+                            .join("");
+
+                    }
+
+
+                    if (ml) {
+
+                        ml.innerHTML =
+                            (
+                                latest.missing ||
+                                []
+                            )
+                            .map(
+                                function (keyword) {
+
+                                    return (
+                                        '<span class="chip">' +
+                                        escapeHtml(
+                                            keyword
+                                        ) +
+                                        '</span>'
+                                    );
+
+                                }
+                            )
+                            .join("");
+
+                    }
+
+
+                    if (sug) {
+
+                        sug.innerHTML =
+                            (
+                                latest.suggestions ||
+                                []
+                            )
+                            .map(
+                                function (suggestion) {
+
+                                    return (
+                                        '<li>' +
+                                        escapeHtml(
+                                            suggestion
+                                        ) +
+                                        '</li>'
+                                    );
+
+                                }
+                            )
+                            .join("");
+
+                    }
+
+
+                    resultModal.classList.add(
+                        "active"
+                    );
+
+
+                    resultModal.style.display =
+                        "flex";
+
+
+                    resultModal.setAttribute(
+                        "aria-hidden",
+                        "false"
+                    );
+
+                }
+
+
+                return;
+
+            }
+
+
+            if (title) {
+
+                title.textContent =
+                    heading;
+
+            }
+
+
+            if (description) {
+
+                description.textContent =
+                    desc;
+
+            }
+
+
+            if (body) {
+
+                body.innerHTML =
+                    html;
+
+            }
+
+
+            if (icon) {
+
+                icon.innerHTML =
+                    '<i class="bx ' +
+                    iconName +
+                    '"></i>';
+
+            }
+
+
+            if (action) {
+
+                action.style.display =
+                    "block";
+
+            }
+
+
+            modal.classList.add(
+                "active"
+            );
+
+
+            modal.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+
+        }
+
+
+        /* =====================================================
+           DASHBOARD CLICK HANDLERS
+           IMPORTANT FIX
+        ====================================================== */
+
+        function bindDashboardClicks() {
+
+            /*
+             * Latest Resume Analysis parent
+             * => REPORT only
+             */
+
+            document
+                .querySelectorAll(
+                    ".latest-analysis-panel"
+                )
+                .forEach(
+                    function (panel) {
+
+                        if (
+                            panel.dataset
+                                .latestPanelBound
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        panel.dataset
+                            .latestPanelBound =
+                            "1";
+
+
+                        panel.addEventListener(
+                            "click",
+                            function (event) {
+
+                                /*
+                                 * Agar inner Skills box par click hai
+                                 * to parent report nahi khulega.
+                                 */
+
+                                if (
+                                    event.target.closest(
+                                        ".detail-box"
+                                    )
+                                ) {
+
+                                    return;
+
+                                }
+
+
+                                /*
+                                 * Agar View Report button par click hai
+                                 * to uska apna handler chalega.
+                                 */
+
+                                if (
+                                    event.target.closest(
+                                        "#dashboardViewReportBtn"
+                                    )
+                                ) {
+
+                                    return;
+
+                                }
+
+
+                                /*
+                                 * Baaki Latest Resume Analysis area
+                                 * => ONLY REPORT
+                                 */
+
+                                event.preventDefault();
+
+                                event.stopPropagation();
+
+                                openDynamicFeature(
+                                    "report"
+                                );
+
+                            }
+                        );
+
+
+                        panel.addEventListener(
+                            "keydown",
+                            function (event) {
+
+                                if (
+                                    event.key ===
+                                        "Enter" ||
+                                    event.key ===
+                                        " "
+                                ) {
+
+                                    /*
+                                     * Keyboard event agar
+                                     * inner detail box se aaya hai
+                                     * to parent report nahi.
+                                     */
+
+                                    if (
+                                        event.target.closest(
+                                            ".detail-box"
+                                        )
+                                    ) {
+
+                                        return;
+
+                                    }
+
+
+                                    if (
+                                        event.target.closest(
+                                            "#dashboardViewReportBtn"
+                                        )
+                                    ) {
+
+                                        return;
+
+                                    }
+
+
+                                    event.preventDefault();
+
+                                    event.stopPropagation();
+
+                                    openDynamicFeature(
+                                        "report"
+                                    );
+
+                                }
+
+                            }
+                        );
+
+                    }
+                );
+
+
+            /*
+             * Dashboard ke individual feature panels.
+             *
+             * ATS => ATS
+             * Skills => Skills
+             * Suggestions => Suggestions
+             */
+
+            document
+                .querySelectorAll(
+                    ".clickable-dashboard-feature"
+                )
+                .forEach(
+                    function (element) {
+
+                        /*
+                         * Latest panel ko yahan dobara bind
+                         * nahi karna hai.
+                         */
+
+                        if (
+                            element.classList.contains(
+                                "latest-analysis-panel"
+                            )
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        /*
+                         * View Report button ko
+                         * yahan bind nahi karna hai.
+                         */
+
+                        if (
+                            element.id ===
+                            "dashboardViewReportBtn"
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        if (
+                            element.dataset
+                                .dashboardBound
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        element.dataset
+                            .dashboardBound =
+                            "1";
+
+
+                        element.addEventListener(
+                            "click",
+                            function (event) {
+
+                                event.preventDefault();
+
+                                event.stopPropagation();
+
+                                const feature =
+                                    element.dataset
+                                        .feature;
+
+
+                                if (feature) {
+
+                                    openDynamicFeature(
+                                        feature
+                                    );
+
+                                }
+
+                            }
+                        );
+
+
+                        element.addEventListener(
+                            "keydown",
+                            function (event) {
+
+                                if (
+                                    event.key ===
+                                        "Enter" ||
+                                    event.key ===
+                                        " "
+                                ) {
+
+                                    event.preventDefault();
+
+                                    event.stopPropagation();
+
+
+                                    const feature =
+                                        element.dataset
+                                            .feature;
+
+
+                                    if (feature) {
+
+                                        openDynamicFeature(
+                                            feature
+                                        );
+
+                                    }
+
+                                }
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+
+        /* =====================================================
+           NEW ANALYSIS CONNECTION
+        ====================================================== */
+
+        function connectNewAnalysis() {
+
+            const analyzeBtn =
+                document.getElementById(
+                    "analyzeBtn"
+                );
+
+
+            const fileInput =
+                document.getElementById(
+                    "resumeFile"
+                );
+
+
+            const jobRole =
+                document.getElementById(
+                    "job-role"
+                );
+
+
+            if (
+                !analyzeBtn ||
+                analyzeBtn.dataset
+                    .dashboardConnected
+            ) {
+
+                return;
+
+            }
+
+
+            analyzeBtn.dataset
+                .dashboardConnected =
+                "1";
+
+
+            analyzeBtn.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        !fileInput ||
+                        !fileInput.files ||
+                        !fileInput.files.length
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    const file =
+                        fileInput.files[0];
+
+
+                    const records =
+                        getRecords();
+
+
+                    const latest =
+                        getLatest(records) ||
+                        defaultRecords[
+                            defaultRecords.length - 1
+                        ];
+
+
+                    const newRecord = {
+
+                        id:
+                            Date.now(),
+
+                        fileName:
+                            file.name,
+
+                        score:
+                            Number(
+                                latest.score
+                            ) || 85,
+
+                        matched:
+                            Number(
+                                latest.matched
+                            ) || 18,
+
+                        total:
+                            Number(
+                                latest.total
+                            ) || 22,
+
+                        missing:
+                            Array.isArray(
+                                latest.missing
+                            )
+                                ? latest.missing.slice()
+                                : [],
+
+                        skills:
+                            Array.isArray(
+                                latest.skills
+                            )
+                                ? latest.skills.slice()
+                                : [],
+
+                        suggestions:
+                            Array.isArray(
+                                latest.suggestions
+                            )
+                                ? latest.suggestions.slice()
+                                : [],
+
+                        jobRole:
+                            jobRole
+                                ? jobRole.options[
+                                    jobRole.selectedIndex
+                                ].text
+                                : "Target Job",
+
+                        time:
+                            "just now",
+
+                        jobs:
+                            1
+
+                    };
+
+
+                    records.push(
+                        newRecord
+                    );
+
+
+                    saveRecords(
+                        records
+                    );
+
+
+                    setTimeout(
+                        function () {
+
+                            renderDashboard();
+
+                            renderHistoryAndActivity();
+
+                        },
+                        50
+                    );
+
+                },
+                true
+            );
+
+        }
+
+
+        /* =====================================================
+           HISTORY
+        ====================================================== */
+
+        function renderHistoryAndActivity() {
+
+            const records =
+                getRecords()
+                    .filter(function (record) {
+                        return ![1, 2, 3, 4, 5].includes(
+                            Number(record.id)
+                        );
+                    });
+
+
+            const historyList =
+                document.getElementById(
+                    "historyList"
+                );
+
+
+            if (historyList) {
+
+                historyList.innerHTML =
+                    records
+                        .slice()
+                        .reverse()
+                        .map(
+                            function (record) {
+
+                                return (
+
+                                    '<div class="history-item clickable-dashboard-history" ' +
+
+                                    'data-record-id="' +
+                                    escapeHtml(
+                                        record.id
+                                    ) +
+                                    '" ' +
+
+                                    'role="button" tabindex="0">' +
+
+                                    '<div class="history-icon">' +
+
+                                    '<i class="bx bxs-file-pdf"></i>' +
+
+                                    '</div>' +
+
+                                    '<div class="history-info">' +
+
+                                    '<strong>' +
+                                    escapeHtml(
+                                        record.fileName
+                                    ) +
+                                    '</strong>' +
+
+                                    '<small>ATS Score: ' +
+                                    Number(
+                                        record.score
+                                    ) +
+                                    '% • ' +
+                                    escapeHtml(
+                                        record.time ||
+                                        "Analyzed recently"
+                                    ) +
+                                    '</small>' +
+
+                                    '</div>' +
+
+                                    '<span class="history-score">' +
+                                    Number(
+                                        record.score
+                                    ) +
+                                    '%</span>' +
+
+                                    '</div>'
+
+                                );
+
+                            }
+                        )
+                        .join("");
+
+            }
+
+
+            const activityList =
+                document.querySelector(
+                    ".recent-activity-panel .activity-list"
+                );
+
+
+            const latest =
+                getLatest(records);
+
+
+            if (
+                activityList &&
+                latest
+            ) {
+
+                activityList.innerHTML =
+
+                    '<div class="activity-item">' +
+
+                    '<div class="activity-icon">' +
+                    '<i class="bx bx-check-circle"></i>' +
+                    '</div>' +
+
+                    '<div>' +
+
+                    '<strong>Resume analyzed</strong>' +
+
+                    '<small>' +
+                    escapeHtml(
+                        latest.fileName
+                    ) +
+                    ' • ' +
+                    escapeHtml(
+                        latest.time ||
+                        "recently"
+                    ) +
+                    '</small>' +
+
+                    '</div>' +
+
+                    '</div>' +
+
+
+                    '<div class="activity-item">' +
+
+                    '<div class="activity-icon">' +
+                    '<i class="bx bx-download"></i>' +
+                    '</div>' +
+
+                    '<div>' +
+
+                    '<strong>Resume report downloaded</strong>' +
+
+                    '<small>Yesterday</small>' +
+
+                    '</div>' +
+
+                    '</div>' +
+
+
+                    '<div class="activity-item">' +
+
+                    '<div class="activity-icon">' +
+                    '<i class="bx bx-upload"></i>' +
+                    '</div>' +
+
+                    '<div>' +
+
+                    '<strong>New resume uploaded</strong>' +
+
+                    '<small>2 days ago</small>' +
+
+                    '</div>' +
+
+                    '</div>';
+
+            }
+
+
+            if (
+                historyList &&
+                !historyList.dataset
+                    .dynamicBound
+            ) {
+
+                historyList.dataset
+                    .dynamicBound =
+                    "1";
+
+
+                historyList.addEventListener(
+                    "click",
+                    function (event) {
+
+                        const item =
+                            event.target.closest(
+                                ".clickable-dashboard-history"
+                            );
+
+
+                        if (!item) {
+                            return;
+                        }
+
+
+                        event.preventDefault();
+
+                        event.stopPropagation();
+
+
+                        const record =
+                            getRecords()
+                                .find(
+                                    function (r) {
+
+                                        return String(
+                                            r.id
+                                        ) ===
+                                        item.dataset
+                                            .recordId;
+
+                                    }
+                                );
+
+
+                        if (!record) {
+                            return;
+                        }
+
+
+                        /*
+                         * History item => ONLY REPORT
+                         */
+
+                        openDynamicFeature(
+                            "report"
+                        );
+
+                    }
+                );
+
+
+                historyList.addEventListener(
+                    "keydown",
+                    function (event) {
+
+                        if (
+                            event.key !==
+                                "Enter" &&
+                            event.key !==
+                                " "
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        const item =
+                            event.target.closest(
+                                ".clickable-dashboard-history"
+                            );
+
+
+                        if (!item) {
+                            return;
+                        }
+
+
+                        event.preventDefault();
+
+                        event.stopPropagation();
+
+
+                        openDynamicFeature(
+                            "report"
+                        );
+
+                    }
+                );
+
+            }
+
+        }
+
+
+        /* =====================================================
+           INITIALIZE
+        ====================================================== */
+
+        function init() {
+
+            renderDashboard();
+
+            renderHistoryAndActivity();
+
+            bindDashboardClicks();
+
+            connectNewAnalysis();
+
+        }
+
+
+        if (
+            document.readyState ===
+            "loading"
+        ) {
+
+            document.addEventListener(
+                "DOMContentLoaded",
+                init
+            );
+
+        } else {
+
+            init();
+
+        }
+
+    })();
+
+    </script>
+
+
+
+    <!-- =====================================================
+         ROLE-WISE SKILLS ANALYSIS
+         Target Role -> Required Skills -> Resume Match
+    ====================================================== -->
+
+    <script>
+    (function () {
+
+        "use strict";
+
+        /*
+         * Required skills for each target job role.
+         * The dashboard compares these skills with the
+         * skills detected from the latest resume analysis.
+         */
+        const roleSkills = {
+
+            "frontend-developer": {
+                name: "Frontend Developer",
+                skills: [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "React.js",
+                    "Bootstrap",
+                    "Tailwind CSS"
+                ]
+            },
+
+            "backend-developer": {
+                name: "Backend Developer",
+                skills: [
+                    "Python",
+                    "Flask",
+                    "Django",
+                    "Node.js",
+                    "Express.js",
+                    "SQL",
+                    "MongoDB",
+                    "REST API"
+                ]
+            },
+
+            "full-stack-developer": {
+                name: "Full Stack Developer",
+                skills: [
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "React.js",
+                    "Node.js",
+                    "Express.js",
+                    "MongoDB",
+                    "SQL"
+                ]
+            },
+
+            "python-developer": {
+                name: "Python Developer",
+                skills: [
+                    "Python",
+                    "Flask",
+                    "Django",
+                    "FastAPI",
+                    "SQL",
+                    "REST API",
+                    "OOP"
+                ]
+            },
+
+            "data-analyst": {
+                name: "Data Analyst",
+                skills: [
+                    "Python",
+                    "SQL",
+                    "MS Excel",
+                    "Pandas",
+                    "NumPy",
+                    "Power BI",
+                    "Tableau",
+                    "Statistics"
+                ]
+            },
+
+            "machine-learning-engineer": {
+                name: "Machine Learning Engineer",
+                skills: [
+                    "Python",
+                    "NumPy",
+                    "Pandas",
+                    "Scikit-learn",
+                    "Machine Learning",
+                    "Statistics",
+                    "TensorFlow",
+                    "PyTorch"
+                ]
+            }
+
+        };
+
+
+        /*
+         * Normalizes skill names so that small naming
+         * differences such as React / React.js are matched.
+         */
+        function normalizeSkill(skill) {
+
+            return String(skill || "")
+                .toLowerCase()
+                .replace(/[.\-_/]/g, "")
+                .replace(/\s+/g, "")
+                .trim();
+
+        }
+
+
+        function skillMatches(requiredSkill, resumeSkills) {
+
+            const required = normalizeSkill(requiredSkill);
+
+            return resumeSkills.some(function (resumeSkill) {
+
+                const current = normalizeSkill(resumeSkill);
+
+                if (current === required) {
+                    return true;
+                }
+
+                const aliases = {
+                    "reactjs": ["react"],
+                    "react": ["reactjs"],
+                    "nodejs": ["node"],
+                    "node": ["nodejs"],
+                    "expressjs": ["express"],
+                    "express": ["expressjs"],
+                    "restapi": ["rest"],
+                    "msexcel": ["excel"],
+                    "excel": ["msexcel"],
+                    "scikitlearn": ["sklearn"],
+                    "sklearn": ["scikitlearn"],
+                    "machinelearning": ["ml"],
+                    "ml": ["machinelearning"],
+                    "powerbi": ["powerbi"],
+                    "tailwindcss": ["tailwind"]
+                };
+
+                return (aliases[required] || []).includes(current);
+
+            });
+
+        }
+
+
+        function getSelectedRole() {
+
+            const select =
+                document.getElementById("job-role");
+
+            if (!select) {
+                return "backend-developer";
+            }
+
+            return select.value;
+
+        }
+
+
+        function getLatestResumeRecord() {
+
+            try {
+
+                const stored =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "aiResumeAnalyzerAnalyses"
+                        )
+                    );
+
+                if (
+                    Array.isArray(stored) &&
+                    stored.length
+                ) {
+                    return stored[stored.length - 1];
+                }
+
+            } catch (error) {
+                // Keep the dashboard safe if localStorage has invalid data.
+            }
+
+            return {
+
+                skills: [
+                    "Python",
+                    "HTML",
+                    "CSS",
+                    "JavaScript",
+                    "SQL",
+                    "Flask"
+                ]
+
+            };
+
+        }
+
+
+        function updateRoleSkills() {
+
+            const list =
+                document.getElementById(
+                    "roleSkillsList"
+                );
+
+            const label =
+                document.getElementById(
+                    "skillsRoleLabel"
+                );
+
+            if (!list) {
+                return;
+            }
+
+
+            const selectedRole =
+                getSelectedRole();
+
+            const role =
+                roleSkills[selectedRole] ||
+                roleSkills["backend-developer"];
+
+            const latest =
+                getLatestResumeRecord();
+
+            const resumeSkills =
+                Array.isArray(latest.skills)
+                    ? latest.skills
+                    : [];
+
+
+            list.innerHTML = "";
+
+
+            let matchedCount = 0;
+
+
+            role.skills.forEach(function (skill) {
+
+                const matched =
+                    skillMatches(
+                        skill,
+                        resumeSkills
+                    );
+
+                if (matched) {
+                    matchedCount++;
+                }
+
+
+                const chip =
+                    document.createElement("span");
+
+                chip.className =
+                    matched
+                        ? "skill-chip matched"
+                        : "skill-chip missing";
+
+                chip.innerHTML =
+                    escapeRoleSkillHtml(skill) +
+                    (
+                        matched
+                            ? ' <i class="bx bx-check"></i>'
+                            : ' <i class="bx bx-x"></i>'
+                    );
+
+                list.appendChild(chip);
+
+            });
+
+
+            if (label) {
+
+                label.textContent =
+                    "Target Role: " +
+                    role.name +
+                    " • " +
+                    matchedCount +
+                    "/" +
+                    role.skills.length +
+                    " skills matched";
+
+            }
+
+        }
+
+
+        function escapeRoleSkillHtml(value) {
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+
+        }
+
+
+        /*
+         * Update immediately when the user changes
+         * the Target Job Role dropdown.
+         */
+        const jobRole =
+            document.getElementById("job-role");
+
+        if (jobRole) {
+
+            jobRole.addEventListener(
+                "change",
+                updateRoleSkills
+            );
+
+        }
+
+
+        /*
+         * The existing Analyze button creates a new
+         * localStorage record. Refresh the role-wise
+         * skills after that record is created.
+         */
+        const analyzeBtn =
+            document.getElementById("analyzeBtn");
+
+        if (analyzeBtn) {
+
+            analyzeBtn.addEventListener(
+                "click",
+                function () {
+
+                    setTimeout(
+                        updateRoleSkills,
+                        150
+                    );
+
+                }
+            );
+
+        }
+
+
+        /*
+         * Run after the existing dashboard scripts.
+         */
+        if (
+            document.readyState ===
+            "loading"
+        ) {
+
+            document.addEventListener(
+                "DOMContentLoaded",
+                function () {
+
+                    setTimeout(
+                        updateRoleSkills,
+                        100
+                    );
+
+                }
+            );
+
+        } else {
+
+            setTimeout(
+                updateRoleSkills,
+                100
+            );
+
+        }
+
+    })();
+    </script>
+
+</body>
+
+</html>

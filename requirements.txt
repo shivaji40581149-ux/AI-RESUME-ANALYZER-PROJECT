@@ -1,0 +1,17 @@
+Flask
+Flask-Cors
+PyMuPDF
+python-docx
+mysql-connector-python
+
+
+# 1. Flask start करना होगा
+
+# cd backend
+# python app.py
+
+
+# 2. फिर Live Server से Saksenaji.html खोलना होगा।
+# तभी:
+# Website → Flask → Resume Analysis → Result
+# काम करेगा। क्योंकि अभी Flask आपके अपने laptop पर local server है।
